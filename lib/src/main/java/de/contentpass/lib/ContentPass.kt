@@ -15,7 +15,6 @@ import net.openid.appauth.AuthorizationException
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.MediaType.Companion.toMediaType
-import okhttp3.OkHttpClient
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Request
 import okhttp3.Response
@@ -404,7 +403,7 @@ class ContentPass internal constructor(
 
 
     private suspend fun postRequest(url: String, jsonBody: String): Int {
-        val client = OkHttpClient()
+        val client = createHttpClient()
         val requestBody = jsonBody.toRequestBody("application/json; charset=UTF-8".toMediaType())
         val request = Request.Builder()
             .url(url)

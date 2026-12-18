@@ -161,8 +161,7 @@ internal class Authorizer(
         authState: AuthState,
         context: Context,
     ): Response {
-        val client = OkHttpClient.Builder()
-            .build()
+        val client = createHttpClient()
 
         return suspendCoroutine { continuation ->
             try {
@@ -228,8 +227,7 @@ internal class Authorizer(
     }
 
     override suspend fun validateSubscription(idToken: String): Boolean {
-        val client = OkHttpClient.Builder()
-            .build()
+        val client = createHttpClient()
         val request = createValidationRequest(idToken)
 
         return suspendCoroutine { cont ->
